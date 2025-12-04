@@ -1,0 +1,10 @@
+/vendor/
+.env
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/compiled/*
+!/storage/compiled/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep

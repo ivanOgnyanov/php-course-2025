@@ -1,0 +1,76 @@
+# ===========================================
+# .gitignore за Smarty проект
+# ===========================================
+
+# Environment Configuration
+.env
+.env.local
+.env.*.local
+
+# Composer
+/vendor/
+composer.phar
+composer.lock
+
+# Smarty
+/templates_c/*
+!/templates_c/.gitkeep
+/cache/*
+!/cache/.gitkeep
+
+# Uploaded Files
+/pics/*
+!/pics/.gitkeep
+
+# Logs
+*.log
+/logs/
+
+# IDE & Editor Files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Windows
+desktop.ini
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# PHP
+*.php~
+
+# Generated Files
+password_hashes.txt
+
+# Security Helper Scripts (trace след използване)
+generate_password_hashes.php
+
+# Compiled Files
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Package Files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Database Dumps
+*.sql.gz
+*.sql.zip
+lekcii_backup.sql

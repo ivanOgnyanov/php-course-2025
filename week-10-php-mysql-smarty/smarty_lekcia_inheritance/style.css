@@ -1,0 +1,107 @@
+/* css document */
+
+img {border:none;vertical-align:top}
+
+a { border:none;}
+table {border:none;}
+body {
+margin-top:-1em;
+background-color:#fff;
+background-position:center;
+background-position:top;
+background-repeat:no-repeat;
+}
+
+#header {
+	background: #9f9f9f;
+	border-bottom: #ff8800 1px solid;
+	height:150px;
+	border-left: 0px;
+	border-right: 0px;
+	border-top: 0px;
+	margin: 0px;
+	padding-bottom: 0px;	
+	padding-left: 0px;
+	padding-right: 0px;
+	padding-top: 0px;			
+	}
+	
+
+
+#wrapper {		
+	 margin: 1em auto; width: 940px; 	
+	 background-color:transparent;
+	}	
+	
+#left{
+display: inline; float: left; 
+width: 150px;
+}
+
+
+	
+#mainnav {
+width:150px;;
+font-size:smaller;
+background-color: #efefef;
+margin: 7px 0px 0px 2px; 
+}
+
+#mainnav a:link{ color:#000000; text-decoration:none;}
+#mainnav a:visited{ color:#666666;text-decoration:none;}
+#mainnav a:hover{ text-decoration:none; color:#ff8800;}
+#mainnav a:active{ color:#cc6600;text-decoration:none;}
+
+#menu_container div{
+margin:10px;
+}
+
+
+#maincontent {
+width:760px;
+display:inline; float:left;
+padding-left:10px;
+margin-bottom:0px auto;
+margin-left:1em;
+margin-right:0px;
+margin-top:0px; 
+}
+
+
+
+
+#footer {
+background: #eee; 
+border-bottom: 0px; 
+border-left: 0px; 
+border-right: 0px; 
+border-top: #ccc 1px solid; 
+clear: both; color: #666; 
+font-size: xx-small; 
+padding-bottom: 7px; 
+padding-left: 10px; 
+padding-right: 7px; 
+padding-top: 5px; 
+text-align: left; 
+margin-top:10px; 
+margin-bottom:0px;
+}
+
+.kutii {
+border:1px solid #000000;
+}
+.butoni {
+background-color:#efefef;
+border:1px solid #000000;
+}
+
+.txtarea{
+background-color:#fff;
+border:1px solid #000000;
+}
+
+
+
+
+
+
