@@ -1,9 +1,9 @@
 <?php
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/smarty.php';
 
-$msg = 'Това е съобщение изтеглено от базата данни! Ще го покажа в темплейта';
+$message = 'Това е съобщение, изтеглено от базата от данни! Ще го покажа в шаблона.';
 
-require 'vendor/autoload.php'; //път до библиотеката на Smarty
-$smarty = new Smarty(); //създава се обект
-
-$smarty->assign("message", $msg);
-$smarty->display('nova.tpl'); // използва template inheritance
+$smarty = createSmarty();
+$smarty->assign('message', $message);
+$smarty->display('nova.tpl');

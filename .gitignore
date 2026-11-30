@@ -28,8 +28,9 @@ storage/logs/
 *.log
 
 # Uploads (keep structure, ignore files)
-pics/*
-!pics/.gitkeep
+**/pics/*
+!**/pics/.gitkeep
+!**/pics/.htaccess
 storage/uploads/*
 !storage/uploads/.gitkeep
 

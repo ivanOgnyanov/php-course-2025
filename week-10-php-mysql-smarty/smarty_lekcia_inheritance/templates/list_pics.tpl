@@ -1,13 +1,13 @@
 {extends file="layout.tpl"}
 
-{block name=content}
-<p>Списък снимки</p>
+{block name="title"}Моите снимки - {$smarty.block.parent}{/block}
 
-{foreach $snimkinapotrebiteli as $element}
-	<img src="{$element.pic_src}" alt="" style="width:200px">
-	{if $element@iteration % 3 == 0}<br/>{/if}
-{foreachelse}
-	<p>Няма намерени резултати</p>
-{/foreach}
+{block name="content"}
+    <p>Списък снимки</p>
+    {foreach $photos as $photo}
+        <img src="{$photo.file_path}" class="photo-thumb" alt="">
+        {if $photo@iteration is div by 3}<br>{/if}
+    {foreachelse}
+        <p>Няма намерени резултати</p>
+    {/foreach}
 {/block}
-

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 session_start();
 if(!isset($_SESSION['valid_user'])) {
 		$host  = $_SERVER['HTTP_HOST'];

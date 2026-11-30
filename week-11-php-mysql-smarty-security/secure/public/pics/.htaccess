@@ -1,0 +1,4 @@
+# Качените файлове никога не се изпълняват като PHP код - дори някой да успее да качи .php файл
+<FilesMatch "\.(php|phtml|phar|phps)$">
+    Require all denied
+</FilesMatch>

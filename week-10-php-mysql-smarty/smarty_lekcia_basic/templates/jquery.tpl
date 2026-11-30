@@ -1,37 +1,27 @@
-{literal} 
-<script language="javascript">
-	$(document).ready(function(){
-	$( "#exploader" ).hide(); 
-	$(".draggable_list" ).click(function(){
-	 $("#pics_container").fadeOut();
-	var src=$(this).attr("src");
-		$("#exploader" ).html("<img src='"+src+"' id='expld_img' style='height:300px'>");
-		$("#exploader" ).slideDown(1000,function(){
-		$("#exploader").css("padding-bottom","20"); 
-		});		 
-	});	
-	
-		$("#exploader").click(function(){			
-		$("#exploader").effect("explode",1000,function(){ //създава илюзия за експлозия на снимката
-				  var src=$("#expld_img").attr("src");				  
-				  if (src=='') {
-				  $("#pics_container").html("");
-				  } else {
-					$("#pics_container").load("explode.php?src="+src,	
-						function() {
-							$("#pics_container").fadeIn(2000);
-							$("#pics_container").css("padding-bottom","100"); 						
-							$( ".draggable" ).draggable();				
-						});	
-				}
-		});
-	})
-	
-	$(function() {			
-		$( ".draggable_list" ).draggable(); //всички елементи от клас draggable могат да бъдат влачени и пускани с мишката			
-	});	
-	});	
+{* jQuery код за list_pics2.php. Не е нужен {literal}: Smarty не обработва {, последвана от интервал или нов ред. *}
+<script>
+$(function () {
+    $("#selected-photo").hide();
 
+    // клик върху снимка - показва я в голям размер
+    $(".photo-thumb").draggable().on("click", function () {
+        $("#photo-tiles").fadeOut();
+        $("#selected-photo")
+            .empty()
+            .append($("<img>", { src: $(this).attr("src"), id: "selected-photo-img" }))
+            .slideDown(1000);
+    });
+
+    // клик върху голямата снимка - „експлозия“ и парчета, които могат да се местят с мишката
+    $("#selected-photo").on("click", function () {
+        const photoSrc = $("#selected-photo-img").attr("src");
+
+        $(this).effect("explode", 1000, function () {
+            $("#photo-tiles").load("explode.php?src=" + encodeURIComponent(photoSrc), function () {
+                $("#photo-tiles").fadeIn(2000);
+                $(".photo-tile").draggable();
+            });
+        });
+    });
+});
 </script>
-
-{/literal}

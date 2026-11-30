@@ -1,0 +1,14 @@
+# Правилният начин е DocumentRoot на сайта да сочи към папката public/ (вж. README.md).
+# Когато това не е възможно - например в XAMPP, отворен като http://localhost/.../secure/public/ -
+# тези правила забраняват достъпа до всичко, което не е предназначено за браузъра.
+
+# без списък с файловете в папка без index.php
+Options -Indexes
+
+# .env, .htaccess, .gitignore и файлове със скрипт за базата, документация, настройки и логове
+<FilesMatch "^\.|\.(sql|md|json|lock|log|tpl|txt)$">
+    Require all denied
+</FilesMatch>
+
+# папките извън public/ - отговор 404, сякаш не съществуват
+RedirectMatch 404 /(src|templates|templates_c|cache|logs|data|vendor)(/|$)

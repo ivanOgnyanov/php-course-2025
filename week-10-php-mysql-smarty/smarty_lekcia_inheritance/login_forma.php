@@ -1,64 +1,46 @@
-﻿<?php
-session_start(); 
-if(isset($_SESSION['valid_user'])) {	
-		$host  = $_SERVER['HTTP_HOST'];
-		$uri   = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-		$extra = 'index.php';
-		header("Location: http://$host$uri/$extra"); //пренасочване към логин форма
-		exit;
-}
+<?php
+// Съобщение според кода в адреса: login_forma.php?err=1
+$messages = [
+    1 => ['error', 'Грешно потребителско име и/или парола!'],
+    2 => ['success', 'Излязохте успешно от системата.'],
+    3 => ['success', 'Регистрацията е успешна. Влезте с новия акаунт.'],
+];
+[$messageType, $messageText] = $messages[(int) ($_GET['err'] ?? 0)] ?? [null, null];
 ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
-<html>
+<!DOCTYPE html>
+<html lang="bg">
 <head>
-	<title>Instagram</title>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<link rel="stylesheet" href="style2.css" type="text/css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Вход в системата</title>
+	<link rel="stylesheet" href="login.css">
 </head>
 <body>
+	<main class="auth-page">
+		<form class="auth-form" method="POST" action="check_login.php">
+			<h1>Вход</h1>
 
-	<form method="POST" action="check_login.php">
-	<table align="center">
-	<tr>
-		<td align="left">Име: </td>
-		<td><input type="text" name="user" class="kutii" /></td>
-	</tr>
+			<label for="username">Име</label>
+			<input type="text" id="username" name="username" required autocomplete="username">
 
-	<tr>
-		<td align="left">Парола: </td>
-		<td> <input type="password" name="pass" class="kutii"/></td>
-	</tr>
-	<tr>
-		<td align="left">&nbsp;</td>
-		<td align="left"><input type="checkbox" name="remember_me" id="remember_me" > <label for="remember_me">Запомни ме</label></td>
-	</tr>
+			<label for="password">Парола</label>
+			<input type="password" id="password" name="password" required autocomplete="current-password">
 
-	<tr>
-		<td>&nbsp; </td>
-		<td align="right"> <input type="submit" value="Вход" /></td>
-	</tr>
-	 
-	 
+			<label class="checkbox">
+				<input type="checkbox" name="remember_me"> Запомни ме
+			</label>
 
-	</table>
-	</form>
+			<button type="submit">Вход</button>
 
-<?php
-if (isset($_GET['err'])) {
-$err_code=$_GET['err'];
-switch ($err_code)
-{
-case 1:
-  echo '<img src="police.jpg" />Грешно потребителско име и/или парола';
-  break;
-case 2:
-  echo 'Излязохте успешно от системата';
-  break;
-default:
-  echo 'Възникна неочаквана грешка!';
-}
+			<p class="auth-link">Нямате акаунт? <a href="register.php">Регистрация</a></p>
+		</form>
 
-}
-?>
+		<?php if ($messageType !== null): ?>
+			<div class="message message-<?= $messageType ?>">
+				<?php if ($messageType === 'error'): ?><img src="police.jpg" alt=""><?php endif; ?>
+				<?= htmlspecialchars($messageText) ?>
+			</div>
+		<?php endif; ?>
+	</main>
 </body>
 </html>

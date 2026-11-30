@@ -1,142 +1,144 @@
+/* Стилове на страниците за вход и регистрация */
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    margin: 0;
     min-height: 100vh;
+    padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-}
-
-form {
-    background: white;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    width: 100%;
-    max-width: 400px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-table tr {
-    height: 50px;
-}
-
-table td {
-    padding: 8px 0;
-}
-
-table td:first-child {
-    font-weight: 600;
-    color: #fff;
-    width: 100px;
-    text-align: right;
-    padding-right: 15px;
-}
-
-.kutii {
-    width: 100%;
-    padding: 12px 15px;
-    border: 2px solid #e0e0e0;
-    border-radius: 5px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+}
+
+.auth-page {
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-form {
+    padding: 32px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.auth-form h1 {
+    margin: 0 0 24px;
+    font-size: 24px;
+    color: #203a43;
+    text-align: center;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 6px;
     font-size: 14px;
+    font-weight: 600;
     color: #333;
-    transition: all 0.3s ease;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"] {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 11px 14px;
+    font: inherit;
+    font-size: 15px;
+    color: #333;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
     outline: none;
 }
 
-.kutii:focus {
+.auth-form input[type="text"]:focus,
+.auth-form input[type="password"]:focus {
     border-color: #2c5364;
     box-shadow: 0 0 0 3px rgba(44, 83, 100, 0.15);
 }
 
-input[type="submit"] {
-    background: linear-gradient(135deg, #203a43 0%, #2c5364 100%);
-    color: white;
-    border: none;
-    padding: 12px 30px;
-    border-radius: 5px;
-    font-size: 16px;
-    font-weight: 600;
+.auth-form .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    font-weight: 400;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-input[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(44, 83, 100, 0.5);
-}
-
-input[type="submit"]:active {
-    transform: translateY(0);
-}
-
-input[type="checkbox"] {
+.auth-form .checkbox input {
     width: 18px;
     height: 18px;
-    cursor: pointer;
     margin: 0;
-    vertical-align: middle;
     accent-color: #2c5364;
 }
 
-label {
-    cursor: pointer;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 500;
-    vertical-align: middle;
-    margin-left: 8px;
-}
-
-img {
-    border: none;
-    max-width: 100px;
-    display: block;
-    margin: 20px auto;
-    border-radius: 5px;
-}
-
-/* Съобщения за грешки и успех */
-body > * {
-    text-align: center;
-    color: white;
+.auth-form button {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
     font-size: 16px;
-    margin-top: 20px;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 5px;
-    backdrop-filter: blur(10px);
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #203a43 0%, #2c5364 100%);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
-a {
-    color: #2c5364;
-    text-decoration: none;
+.auth-form button:hover {
+    box-shadow: 0 5px 15px rgba(44, 83, 100, 0.5);
+}
+
+.auth-link {
+    margin: 18px 0 0;
     font-size: 14px;
-    transition: color 0.3s ease;
+    color: #555;
+    text-align: center;
 }
 
-a:hover {
-    color: #203a43;
+.auth-link a {
+    color: #1565c0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
     text-decoration: underline;
 }
 
-.cats a {
-    color: #a7a4a3;
-    font-size: 14px;
+/* Съобщения под формата */
+.message {
+    margin-top: 16px;
+    padding: 14px;
+    font-size: 15px;
+    text-align: center;
+    border-radius: 6px;
 }
 
-.cats a:hover {
-    color: #2c5364;
+.message-error {
+    color: #b71c1c;
+    background: #ffebee;
+}
+
+.message-success {
+    color: #1b5e20;
+    background: #e8f5e9;
+}
+
+.message img {
+    display: block;
+    max-width: 100px;
+    margin: 0 auto 10px;
+    border-radius: 5px;
+}
+
+.message ul {
+    margin: 0;
+    padding-left: 18px;
+    text-align: left;
 }

@@ -1,1 +1,1 @@
-﻿<p align="center"> Добре дошли!</p> 
+<p>Добре дошли, {$smarty.session.username}!</p>

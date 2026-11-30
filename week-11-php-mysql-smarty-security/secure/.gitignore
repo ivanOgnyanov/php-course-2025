@@ -1,0 +1,8 @@
+.env
+/vendor/
+/templates_c/*
+/cache/*
+/logs/*
+/public/pics/*
+!.gitkeep
+!/public/pics/.htaccess

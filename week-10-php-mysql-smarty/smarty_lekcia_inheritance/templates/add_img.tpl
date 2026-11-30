@@ -1,10 +1,12 @@
 {extends file="layout.tpl"}
 
-{block name=content}
-{if isset($result)}<div>{$result}</div>{/if}
-<form enctype="multipart/form-data" method="POST">
-Изберете снимка за качване: <input type="file" name="mainpic" class="kutii"/>
-<input type="hidden" name="MAX_FILE_SIZE" value="10485760" />
-<input type="submit" class="butoni" value="Запис"/>
-</form>
-{/block} 
+{block name="title"}Качване на снимка - {$smarty.block.parent}{/block}
+
+{block name="content"}
+    {if isset($message)}<div class="message">{$message}</div>{/if}
+    <form enctype="multipart/form-data" method="POST">
+        <input type="hidden" name="MAX_FILE_SIZE" value="{$maxUploadSize}">
+        Изберете снимка за качване: <input type="file" name="photo" accept="image/*" required>
+        <input type="submit" value="Запис">
+    </form>
+{/block}

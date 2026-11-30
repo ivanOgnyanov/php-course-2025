@@ -1,34 +1,58 @@
-﻿<?php
-function explode_pic($filename,$broi_horiz_kutii,$broi_vertikalni_kutii){
-	$src = imagecreatefromjpeg($filename);
-	list($width, $height) = getimagesize($filename);
-	$increment_x=$width / $broi_horiz_kutii;
-	$increment_y=$height/$broi_vertikalni_kutii;
-	$x[]=0;
-	$y[]=0;
-	for ($i = 1; $i <= $broi_horiz_kutii-1; $i++) {
-		$x[$i]=$x[$i-1]+$increment_x;
-	}
-	for ($i = 1; $i <= $broi_vertikalni_kutii-1; $i++) {
-		$y[$i]=$y[$i-1]+$increment_y;
-	}
-	$files=array();
-	foreach ($x as $xkey=>$x_value) {
-		foreach ($y as $ykey=>$y_value) {
-			$dest = imagecreatetruecolor($increment_x, $increment_y);
-			imagecopy($dest, $src, 0, 0, $x_value, $y_value, $increment_x, $increment_y);
-			$new_filename=str_replace(".jpg", "", $filename).round($x_value).'-'.round($y_value).'.jpg';
-			$files[]=$new_filename;
-			imagejpeg($dest,$new_filename);
-			imagedestroy($dest);			
-		}
-	}
-	imagedestroy($src);
-	return $files;
+<?php
+// Разрязва снимка на парчета (за ефекта „експлозия“ в list_pics2.php).
+// Извиква се с AJAX: explode.php?src=pics/име.jpg
+require_once __DIR__ . '/auth.php';
+
+const TILE_COLUMNS = 3;
+const TILE_ROWS = 2;
+const TILES_DIR = 'pics/tiles';
+
+/**
+ * Разрязва изображението на $columns x $rows парчета и ги записва в pics/tiles/.
+ * Връща пътищата до парчетата - ред по ред, отляво надясно.
+ */
+function splitImageIntoTiles(string $imagePath, int $columns, int $rows): array
+{
+    $source = imagecreatefromstring(file_get_contents(__DIR__ . '/' . $imagePath));
+    $tileWidth = intdiv(imagesx($source), $columns);
+    $tileHeight = intdiv(imagesy($source), $rows);
+    $baseName = pathinfo($imagePath, PATHINFO_FILENAME);
+
+    if (!is_dir(__DIR__ . '/' . TILES_DIR)) {
+        mkdir(__DIR__ . '/' . TILES_DIR, 0755, true);
+    }
+
+    $tilePaths = [];
+    for ($row = 0; $row < $rows; $row++) {
+        for ($column = 0; $column < $columns; $column++) {
+            $tilePath = sprintf('%s/%s_%d_%d.jpg', TILES_DIR, $baseName, $row, $column);
+
+            if (!is_file(__DIR__ . '/' . $tilePath)) {   // вече разрязана снимка не се обработва отново
+                $tile = imagecreatetruecolor($tileWidth, $tileHeight);
+                imagecopy($tile, $source, 0, 0, $column * $tileWidth, $row * $tileHeight, $tileWidth, $tileHeight);
+                imagejpeg($tile, __DIR__ . '/' . $tilePath);
+            }
+            $tilePaths[] = $tilePath;
+        }
+    }
+
+    return $tilePaths;
 }
-$exploding_pic=$_GET["src"]; //взема пътя до снимката изпратен, чрез AJAX
-$files=explode_pic($exploding_pic,3,2);
-foreach ($files as $key=>$src) {
- echo "<img src=\"$src\" class=\"draggable\">";
+
+$photoPath = $_GET['src'] ?? '';
+
+// Разрешени са само снимки на влезлия потребител - пътят се сверява с базата,
+// затова не може да се подаде произволен файл (например ../../config.php)
+$isOwnPhoto = $mysqli->execute_query(
+    'SELECT 1 FROM photos WHERE user_id = ? AND file_path = ?',
+    [$_SESSION['user_id'], $photoPath]
+)->num_rows === 1;
+
+if (!$isOwnPhoto || !is_file(__DIR__ . '/' . $photoPath)) {
+    http_response_code(404);
+    exit;
 }
-?>
+
+foreach (splitImageIntoTiles($photoPath, TILE_COLUMNS, TILE_ROWS) as $tilePath) {
+    echo '<img src="' . htmlspecialchars($tilePath) . '" class="photo-tile" alt="">';
+}

@@ -1,38 +1,15 @@
-# Environment files
-.env
-.env.local
-.env.*.local
+# настройки с пароли - не се качват
+secure/.env
+vulnerable/attacker/stolen_cookies.txt
 
-# Composer
-/vendor/
-composer.lock
+# зависимости и временни файлове на Smarty
+secure/vendor/
+secure/templates_c/*
+secure/cache/*
+secure/logs/*
+secure/public/pics/*
+!**/.gitkeep
+!secure/public/pics/.htaccess
 
-# Smarty compiled templates and cache
-/templates_c/*
-!/templates_c/.gitkeep
-/cache/*
-!/cache/.gitkeep
-
-# Uploaded files
-/pics/*
-!/pics/.gitkeep
-
-# Logs
-/logs/*
-!/logs/.gitkeep
-
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# OS files
-Thumbs.db
-desktop.ini
-
-# Testing
-.phpunit.result.cache
-/tests/coverage/
+# архив на старата версия - по желание може да се махне от .gitignore
+arhiv_2025/

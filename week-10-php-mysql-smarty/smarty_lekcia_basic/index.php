@@ -1,24 +1,14 @@
 <?php
+require_once __DIR__ . '/auth.php';     // без вход - пренасочване към login_forma.php
+require_once __DIR__ . '/smarty.php';
 
-session_start();
-if (!isset($_SESSION['valid_user'])){
+$smarty = createSmarty();
 
-$host  = $_SERVER['HTTP_HOST'];
-$uri   = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-$extra = 'login_forma.php';
-header("Location: http://$host$uri/$extra");
-exit;
-}
+// Подход 1: всяка част на страницата се изпълнява с fetch() и се подава като променлива на index.tpl
+$smarty->assign('scripts', '');
+$smarty->assign('header', $smarty->fetch('header.tpl'));
+$smarty->assign('menu', $smarty->fetch('menu.tpl'));
+$smarty->assign('content', $smarty->fetch('home.tpl'));   // съдържанието на тази страница
+$smarty->assign('footer', $smarty->fetch('footer.tpl'));
 
-require 'vendor/autoload.php'; //път до библиотеката на Smarty
-$smarty= new Smarty();//създава се обект
-//$smarty->debugging = true;
-$smarty->assign("count",1);
-$smarty->assign("scripts",'');
-$smarty->assign("header",$smarty->fetch("header.tpl")); //към променливата от Index.tpl с име header се присвоява съдържанието на файла header.tpl
-$smarty->assign("menu",$smarty->fetch("menu.tpl"));//към променливата от Index.tpl с име menu се присвоява съдържанието на файла menu.tpl
-$smarty->assign("maincontent",$smarty->fetch("home.tpl"));//към променливата от Index.tpl с име maincontent се присвоява съдържанието на файла home.tpl
-$smarty->assign("footer",$smarty->fetch("footer.tpl"));
-$smarty->display('index.tpl'); // показва се резултата
-
-?>
+$smarty->display('index.tpl');

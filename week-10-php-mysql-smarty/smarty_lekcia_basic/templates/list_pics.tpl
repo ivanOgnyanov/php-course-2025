@@ -1,8 +1,8 @@
-﻿<p>Списък снимки </p>
- 
-{foreach $snimkinapotrebiteli as $element}
-	<img src="{$element.pic_src}" alt="" style="width:200px">
-	{if $element@iteration % 3 == 0}<br/>{/if}	
+<p>Списък снимки</p>
+
+{foreach $photos as $photo}
+    <img src="{$photo.file_path}" class="photo-thumb" alt="">
+    {if $photo@iteration is div by 3}<br>{/if}
 {foreachelse}
-	<p>Няма намерени резултати</p>
+    <p>Няма намерени резултати</p>
 {/foreach}

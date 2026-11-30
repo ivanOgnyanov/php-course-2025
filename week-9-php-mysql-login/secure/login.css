@@ -1,0 +1,144 @@
+/* Стилове на страниците за вход и регистрация */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+}
+
+.auth-page {
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-form {
+    padding: 32px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.auth-form h1 {
+    margin: 0 0 24px;
+    font-size: 24px;
+    color: #203a43;
+    text-align: center;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"] {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 11px 14px;
+    font: inherit;
+    font-size: 15px;
+    color: #333;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    outline: none;
+}
+
+.auth-form input[type="text"]:focus,
+.auth-form input[type="password"]:focus {
+    border-color: #2c5364;
+    box-shadow: 0 0 0 3px rgba(44, 83, 100, 0.15);
+}
+
+.auth-form .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.auth-form .checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #2c5364;
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #203a43 0%, #2c5364 100%);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.auth-form button:hover {
+    box-shadow: 0 5px 15px rgba(44, 83, 100, 0.5);
+}
+
+.auth-link {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+}
+
+.auth-link a {
+    color: #1565c0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Съобщения под формата */
+.message {
+    margin-top: 16px;
+    padding: 14px;
+    font-size: 15px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.message-error {
+    color: #b71c1c;
+    background: #ffebee;
+}
+
+.message-success {
+    color: #1b5e20;
+    background: #e8f5e9;
+}
+
+.message img {
+    display: block;
+    max-width: 100px;
+    margin: 0 auto 10px;
+    border-radius: 5px;
+}
+
+.message ul {
+    margin: 0;
+    padding-left: 18px;
+    text-align: left;
+}

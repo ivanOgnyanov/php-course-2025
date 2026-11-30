@@ -1,5 +1,5 @@
 {
     "require": {
-        "smarty/smarty": "^4.2"
+        "smarty/smarty": "^5.8.5"
     }
 }

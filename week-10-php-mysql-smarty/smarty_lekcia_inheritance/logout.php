@@ -1,14 +1,18 @@
-﻿<?php
+<?php
 session_start();
-$_SESSION = array();
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/remember.php';
+
+if (isset($_COOKIE['remember_token'])) {
+    $mysqli->execute_query(
+        'DELETE FROM remember_tokens WHERE token_hash = ?',
+        [hash('sha256', $_COOKIE['remember_token'])]
+    );
+    setRememberCookie('', time() - 3600);
+}
+
+$_SESSION = [];
 session_destroy();
 
-setcookie ('username','', time()-1); 
-setcookie ('password','', time()-1); 
-
-$host  = $_SERVER['HTTP_HOST'];
-$uri   = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-$extra = 'login_forma.php';
-header("Location: http://$host$uri/$extra?err=2"); //пренасочване към логин форма
+header('Location: login_forma.php?err=2');
 exit;
-?>

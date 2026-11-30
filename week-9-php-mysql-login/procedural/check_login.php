@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once('db.php');
 function set_session($username,$id_user){
 		session_start();
@@ -19,7 +19,7 @@ if (isset($_POST['user']) && isset($_POST['pass'])) {
 		$stmt = mysqli_prepare($link, $sqlQuery);
 		mysqli_stmt_bind_param($stmt, 'ss', $username, $password);
 		mysqli_stmt_execute($stmt);
-		$result = mysqli_stmt_get_result($stmt);
+		$result = mysqli_stmt_get_result($stmt);	
 
 		if (mysqli_num_rows($result) == 1) {
 			$row = mysqli_fetch_array($result);
